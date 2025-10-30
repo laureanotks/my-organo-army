@@ -1,0 +1,27 @@
+.footer {
+  background-color: #001206;
+  color: #fff;
+  padding: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.redes-sociais {
+  display: flex;
+  gap: 24px;
+}
+
+.rede {
+  list-style: none;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+  size: 48px;
+}
+
+.footer ul li:last-child {
+    margin-right: 0;
+}

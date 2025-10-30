@@ -1,23 +1,59 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Banner from "./componentes/Banner";
+import Form from "./componentes/Form";
+import Times from "./componentes/Times";
+import Rodape from "./componentes/Rodape";
 
 function App() {
+  const times = [
+    {
+      nome: "Alfa",
+      corPrimaria: "#ca2310ff",
+      corSecundaria: "#F2F2F2",
+    },
+    {
+      nome: "Bravo",
+      corPrimaria: "#00538aff",
+      corSecundaria: "#ffffffff",
+    },
+    {
+      nome: "Delta",
+      corPrimaria: "#c8a000ff",
+      corSecundaria: "#F2F2F2",
+    },
+    {
+      nome: "Echo",
+      corPrimaria: "#00943eff",
+      corSecundaria: "ffffffff",
+    },
+  ];
+
+  const [colaboradores, setColaboradores] = useState([]);
+
+  const aoNovoColaboradorAdicionado = (colaborador) => {
+    console.log(colaborador);
+    setColaboradores([...colaboradores, colaborador]);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Banner />
+      <Form
+        times={times.map((time) => time.nome)}
+        aoNovoColaboradorCadastrado={aoNovoColaboradorAdicionado}
+      />
+      {times.map((time) => (
+        <Times
+          key={time.nome}
+          nome={time.nome}
+          corPrimaria={time.corPrimaria}
+          corSecundaria={time.corSecundaria}
+          colaboradores={colaboradores.filter(
+            (colaborador) => colaborador.time === time.nome
+          )}
+        />
+      ))}
+      <Rodape />
     </div>
   );
 }
